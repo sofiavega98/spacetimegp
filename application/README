@@ -1,0 +1,31 @@
+Steps to run Hurricane Katrina in application
+
+------------------------------------------------------------------------------------------
+Step 1: Prepare the data from "/n/dominici_nsaph_l3/Lab/analysis_archive/tropical_cyclones/sensitive/data/time_series_data.RData"
+------------------------------------------------------------------------------------------
+
+source("/n/dominici_nsaph_l3/Lab/projects/ts-mortality-mtgp/1_prepare_data.R")
+
+------------------------------------------------------------------------------------------
+Step 2: Run models on cluster. Run these batch commands
+------------------------------------------------------------------------------------------
+cd /n/dominici_nsaph_l3/Lab/projects/wildfires-hospitalizations-glm/TS/shell_scripts/
+sbatch 2_run_model_nonsep_katrina_FE.sh
+sbatch 2_run_model_sep_katrina_FE.sh
+sbatch 2_run_model_ICM_katrina_FE.sh
+
+------------------------------------------------------------------------------------------
+Step 3: Export results
+- This script results in table 3 and S1 and figures 9, S1, S3
+------------------------------------------------------------------------------------------
+source("/n/dominici_nsaph_l3/Lab/projects/ts-mortality-mtgp/3_analyze_results.R")
+
+------------------------------------------------------------------------------------------
+Step 4: Get estimated functional boxplot
+- This script results in figure S4
+------------------------------------------------------------------------------------------
+source("/n/dominici_nsaph_l3/Lab/projects/ts-mortality-mtgp/4_est_functional_boxplot.R")
+
+
+
+

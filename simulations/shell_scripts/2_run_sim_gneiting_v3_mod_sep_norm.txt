@@ -1,0 +1,25 @@
+#!/bin/bash
+#SBATCH -J rjob # A single job name for the array
+#SBATCH -c 1                # Number of cores
+#SBATCH -N 1                # Ensure that all cores are on one machine
+#SBATCH -t 2-20:00          # Runtime in D-HH:MM, minimum of 10 minutes
+#SBATCH -p hsph          # Partition to submit to
+#SBATCH --mem=5000           # Memory pool for all cores (see also --mem-per-cpu)
+#SBATCH -o outerr/rjob_%j_%a.out  # File to which STDOUT will be written, %j inserts jobid
+#SBATCH -e outerr/rjob_%j_%a.err  # File to which STDERR will be written, %j inserts jobid
+
+# source spack
+. /n/holylfs05/LABS/nethery_lab/Users/svega/spack/share/spack/setup-env.sh
+
+# load spack packages
+spack load r-rstan
+spack load r-codetools
+spack load r-rcpp@1.0.10
+#spack load  r-rlang@1.1.0
+#spack load vctrs@0.6.0
+
+ 
+kernel=\"gneiting_v3\" # kernel in DGP
+model=\"sep\"
+
+R CMD BATCH --quiet --no-save --no-restore '--args wd="/n/holylfs05/LABS/nethery_lab/Users/svega/gp_nonsep" simnum='${SLURM_ARRAY_TASK_ID}'  kernel='$kernel' model='$model'' /n/holylfs05/LABS/nethery_lab/Users/svega/gp_nonsep/code/simulations/code/2_run_simulations_normal.R Rout/2_run_sim_${SLURM_ARRAY_TASK_ID}_${kernel}_${model}_normal.Rout

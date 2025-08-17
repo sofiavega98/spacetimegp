@@ -1,0 +1,68 @@
+** Steps to run the simulation study: **
+
+Results can be found in the folders /tables/ and /figures/
+
+-------------------------------------------------------------------
+Step 1: Create simulated data
+** Note: 
+- gneiting_v2 is the DGP to create simulated data aligned with the demo section to create estimated functional bxplots
+- gneiting_v3 is the DGP to create simulated data for the simulation section
+-------------------------------------------------------------------
+wd = "/n/holylfs05/LABS/nethery_lab/Users/svega/gp_nonsep/"
+source(paste0(wd,"code/simulations/code/1_create_sim_data.R"))
+
+
+-------------------------------------------------------------------
+Step 2: Run simulation scripts using the following batch commands 
+** Note: The scripts without "_norm" correspond to the poisson sim
+-------------------------------------------------------------------
+cd /n/holylfs05/LABS/nethery_lab/Users/svega/gp_nonsep/code/simulations/shell_scripts/
+sbatch --array=1-100 2_run_sim_gneiting_v3_mod_nonsep.txt
+sbatch --array=1-100 2_run_sim_sep_mod_nonsep.txt
+sbatch --array=1-100 2_run_sim_ICM_mod_nonsep.txt
+sbatch --array=1-100 2_run_sim_gneiting_v3_mod_ICM.txt
+sbatch --array=1-100 2_run_sim_sep_mod_ICM.txt
+sbatch --array=1-100 2_run_sim_ICM_mod_ICM.txt
+sbatch --array=1-100 2_run_sim_gneiting_v3_mod_sep.txt
+sbatch --array=1-100 2_run_sim_sep_mod_sep.txt
+sbatch --array=1-100 2_run_sim_ICM_mod_sep.txt
+sbatch --array=1-100 2_run_sim_gneiting_v3_mod_nonsep_norm.txt
+sbatch --array=1-100 2_run_sim_sep_mod_nonsep_norm.txt
+sbatch --array=1-100 2_run_sim_ICM_mod_nonsep_norm.txt
+sbatch --array=1-100 2_run_sim_gneiting_v3_mod_ICM_norm.txt
+sbatch --array=1-100 2_run_sim_sep_mod_ICM_norm.txt
+sbatch --array=1-100 2_run_sim_ICM_mod_ICM_norm.txt
+sbatch --array=1-100 2_run_sim_gneiting_v3_mod_sep_norm.txt
+sbatch --array=1-100 2_run_sim_sep_mod_sep_norm.txt
+sbatch --array=1-100 2_run_sim_ICM_mod_sep_norm.txt
+
+
+-------------------------------------------------------------------
+Step 3: Run simulation script on gneiting_v2 DGP to get reuslts for 
+        estimated functional boxplot
+** Note: Seed 1 for the sep and ICM DGP is also used for this and calculated
+         in previous step
+-------------------------------------------------------------------
+sbatch --array=1-1 2_run_sim_gneiting_v2_mod_nonsep_norm.txt
+
+
+-------------------------------------------------------------------
+Step 4: Export results 
+        These scripts create tables 1 and 2 in paper
+-------------------------------------------------------------------
+source(paste0(wd,"code/simulations/code/3_export_results_normal.R"))
+source(paste0(wd,"code/simulations/code/3_export_results_poisson.R"))
+
+
+-------------------------------------------------------------------
+Step 5: Create plot of spatial domains (Figure 8)
+-------------------------------------------------------------------
+source(paste0(wd,"code/simulations/code/5_plot_counts_paper.R"))
+
+
+-------------------------------------------------------------------
+Step 6: Create plot of functional boxplots for demo (Figure 7)
+-------------------------------------------------------------------
+source(paste0(wd,"code/simulations/code/6_demo_est_functional_boxplots.R"))
+ 
+       
